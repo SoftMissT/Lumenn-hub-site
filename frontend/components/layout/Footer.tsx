@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-cyan-holo mb-4">CONTATO</p>
+            <p className="text-xs font-mono uppercase tracking-wider text-neon-green mb-4">CONTATO &amp; REDES</p>
             <div className="space-y-3">
               <a
                 href="mailto:lumennmoovies@gmail.com"
@@ -66,7 +66,23 @@ export default function Footer() {
               >
                 GitHub @SoftMissT
               </a>
-              <p className="text-sm text-muted">Aruja, SP - Brasil</p>
+              <a
+                href="https://www.linkedin.com/in/nelsonasilvaleme"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted hover:text-white transition-colors block"
+              >
+                LinkedIn /in/nelsonasilvaleme
+              </a>
+              <a
+                href="https://www.instagram.com/_nelsonaleme"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted hover:text-white transition-colors block"
+              >
+                Instagram @_nelsonaleme
+              </a>
+              <p className="text-sm text-muted">Arujá, SP - Brasil</p>
             </div>
           </div>
         </div>

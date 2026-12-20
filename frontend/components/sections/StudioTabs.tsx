@@ -88,8 +88,8 @@ export default function StudioTabs() {
 
   const featuredProject = PROJECTS[PROJECTS.length - 1]; // VOID PRISM
   const secondaryProjects = PROJECTS.slice(0, PROJECTS.length - 1);
-  const foundryRepos = GITHUB_REPOS.filter((r) => r.repoName.toLowerCase().includes("foundry"));
-  const otherRepos = GITHUB_REPOS.filter((r) => !r.repoName.toLowerCase().includes("foundry"));
+  const foundryRepos = GITHUB_REPOS.filter((r) => r.id !== "repo-tudo-sobre-vibe-coding");
+  const otherRepos = GITHUB_REPOS.filter((r) => r.id === "repo-tudo-sobre-vibe-coding");
 
   return (
     <section id="studio" className="relative w-full py-20 md:py-28 px-4 md:px-8 lg:px-14">

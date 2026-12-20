@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import "./globals.css";
 
@@ -29,13 +29,21 @@ export const metadata: Metadata = {
     "Especialista em efeitos visuais (VFX), CGI, simulacoes 3D e pos-producao de cinema e video.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#09050C",
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="relative min-h-screen bg-bg text-text-primary antialiased selection:bg-crimson/30 selection:text-white overflow-x-hidden">
         <a
           href="#main-content"

@@ -129,7 +129,7 @@ export default function Hero({ onSeeWorkClick, onReachOutClick }: HeroProps) {
             </span>
           </div>
 
-          <p className="hero-stagger text-base md:text-lg text-text-secondary max-w-2xl leading-relaxed">
+          <p className="hero-stagger text-base md:text-lg text-text-secondary max-w-[65ch] leading-relaxed">
             Efeitos visuais, simulações 3D, pós-produção cinematográfica, ecossistemas de IA e
             automação para Foundry VTT — unindo engenharia visual e estética dark luxury.
           </p>
@@ -157,7 +157,7 @@ export default function Hero({ onSeeWorkClick, onReachOutClick }: HeroProps) {
           {/* Quick highlights strip */}
           <div className="hero-stagger grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
             <div>
-              <p className="font-display font-bold text-2xl text-white">2021</p>
+              <p className="font-display font-bold text-2xl text-white tabular-nums">2021</p>
               <p className="font-mono text-[11px] uppercase tracking-wider text-muted">Fundação</p>
             </div>
             <div>

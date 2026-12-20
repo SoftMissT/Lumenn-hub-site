@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -85,6 +85,19 @@ export default function ContatoPage() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const isDirty = Boolean(
+    !submitted && (values.name.trim() || values.email.trim() || values.message.trim() || values.company.trim())
+  );
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
 
   const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -304,6 +317,7 @@ export default function ContatoPage() {
                 </label>
                 <input
                   id="field-name"
+                  name="name"
                   type="text"
                   required
                   autoComplete="name"
@@ -312,8 +326,8 @@ export default function ContatoPage() {
                   onBlur={() => handleBlur("name")}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "error-name" : undefined}
-                  placeholder="Seu nome"
-                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus:border-neon-green focus:outline-none transition-colors"
+                  placeholder="Ex.: Nelson Antonio…"
+                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors"
                 />
                 {errors.name && (
                   <p id="error-name" role="alert" className="mt-2 text-xs text-crimson">
@@ -328,16 +342,18 @@ export default function ContatoPage() {
                 </label>
                 <input
                   id="field-email"
+                  name="email"
                   type="email"
                   required
+                  spellCheck={false}
                   autoComplete="email"
                   value={values.email}
                   onChange={(e) => handleChange("email", e.target.value)}
                   onBlur={() => handleBlur("email")}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "error-email" : undefined}
-                  placeholder="voce@empresa.com"
-                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus:border-neon-green focus:outline-none transition-colors"
+                  placeholder="voce@empresa.com…"
+                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors"
                 />
                 {errors.email && (
                   <p id="error-email" role="alert" className="mt-2 text-xs text-crimson">
@@ -388,12 +404,13 @@ export default function ContatoPage() {
                 </label>
                 <input
                   id="field-company"
+                  name="company"
                   type="text"
                   autoComplete="organization"
                   value={values.company}
                   onChange={(e) => handleChange("company", e.target.value)}
-                  placeholder="Estúdio, marca ou mesa"
-                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus:border-neon-green focus:outline-none transition-colors"
+                  placeholder="Estúdio, marca ou mesa…"
+                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors"
                 />
               </div>
 
@@ -403,9 +420,10 @@ export default function ContatoPage() {
                 </label>
                 <select
                   id="field-timeline"
+                  name="timeline"
                   value={values.timeline}
                   onChange={(e) => handleChange("timeline", e.target.value as TimelineOption)}
-                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white focus:border-neon-green focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors"
                 >
                   {TIMELINES.map((t) => (
                     <option key={t} value={t} className="bg-plum text-white">
@@ -421,11 +439,12 @@ export default function ContatoPage() {
                 </label>
                 <input
                   id="field-budget"
+                  name="budget"
                   type="text"
                   value={values.budget}
                   onChange={(e) => handleChange("budget", e.target.value)}
-                  placeholder="Ex.: R$ 2.500 - R$ 5.000"
-                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus:border-neon-green focus:outline-none transition-colors"
+                  placeholder="Ex.: R$ 2.500 - R$ 5.000…"
+                  className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors"
                 />
               </div>
             </div>
@@ -437,6 +456,7 @@ export default function ContatoPage() {
               </label>
               <textarea
                 id="field-message"
+                name="message"
                 required
                 rows={5}
                 value={values.message}
@@ -444,8 +464,8 @@ export default function ContatoPage() {
                 onBlur={() => handleBlur("message")}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "error-message" : "helper-message"}
-                placeholder="Descreva o que precisa produzir, referências visuais, duração do vídeo ou módulos desejados..."
-                className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus:border-neon-green focus:outline-none transition-colors resize-y"
+                placeholder="Descreva o que precisa produzir, referências visuais, duração do vídeo ou módulos desejados…"
+                className="w-full px-4 py-3 rounded-xl bg-bg/80 border border-white/15 text-white placeholder:text-muted focus-visible:border-neon-green focus-visible:outline-2 focus-visible:outline-neon-green transition-colors resize-y"
               />
               {errors.message ? (
                 <p id="error-message" role="alert" className="mt-2 text-xs text-crimson">
@@ -456,6 +476,18 @@ export default function ContatoPage() {
                   Quanto mais claro o contexto, mais rápida será a estimativa de prazo e produção.
                 </p>
               )}
+            </div>
+
+            {/* LGPD Notice */}
+            <div className="rounded-xl bg-bg/60 border border-white/10 p-4 text-xs text-text-secondary leading-relaxed">
+              <strong className="text-white">Privacidade (LGPD — Lei 13.709/2018):</strong> este site não grava seus
+              dados em banco de dados nem usa cookies de rastreamento. O briefing é montado localmente no seu
+              navegador para envio voluntário por e-mail para{" "}
+              <span className="font-mono text-white">lumennmoovies@gmail.com</span>.{" "}
+              <Link href="/privacidade" className="text-neon-green underline hover:text-white">
+                Ler política de privacidade
+              </Link>
+              .
             </div>
 
             {/* Submit */}

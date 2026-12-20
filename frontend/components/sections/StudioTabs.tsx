@@ -78,6 +78,21 @@ export default function StudioTabs() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const aba = params.get("aba");
+    if (aba === "projetos" || aba === "foundry" || aba === "edicao") {
+      setActiveTab(aba);
+    }
+  }, []);
+
+  const handleSelectTab = (tabId: StudioTabId) => {
+    setActiveTab(tabId);
+    const url = new URL(window.location.href);
+    url.searchParams.set("aba", tabId);
+    window.history.replaceState(null, "", url.toString());
+  };
+
+  useEffect(() => {
     if (!selectedProject) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedProject(null);
@@ -121,7 +136,7 @@ export default function StudioTabs() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSelectTab(tab.id)}
                   className={`relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-left transition-colors duration-150 cursor-pointer ${
                     isSelected ? "text-white" : "text-text-secondary hover:text-white"
                   }`}
@@ -541,7 +556,7 @@ export default function StudioTabs() {
               animate={shouldReduceMotion ? { opacity: 1 } : { scale: 1, opacity: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl plum-panel"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl plum-panel"
               onClick={(e) => e.stopPropagation()}
             >
               <button

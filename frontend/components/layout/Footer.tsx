@@ -36,6 +36,7 @@ export default function Footer() {
                 { label: "Estúdio (Abas)", href: "#studio" },
                 { label: "Mesa RPG 3D", href: "/rpg" },
                 { label: "Contato", href: "/contato" },
+                { label: "Privacidade", href: "/privacidade" },
               ].map((link) => (
                 <a
                   key={link.label}

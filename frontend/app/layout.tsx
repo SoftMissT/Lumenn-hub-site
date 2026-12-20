@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const bricolage = Bricolage_Grotesque({
   weight: ["600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -24,13 +37,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lumenn Moovies Produtora",
+  title: "Lumenn Moovies Produtora — VFX, CGI & Direção Criativa",
   description:
-    "Especialista em efeitos visuais (VFX), CGI, simulacoes 3D e pos-producao de cinema e video.",
+    "Estúdio de efeitos visuais (VFX), CGI, simulações 3D, pós-produção cinematográfica, ecossistemas de IA e módulos Foundry VTT.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09050C",
+  themeColor: "#07040A",
 };
 
 export default function RootLayout({
@@ -42,12 +55,13 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="relative min-h-screen bg-bg text-text-primary antialiased selection:bg-crimson/30 selection:text-white overflow-x-hidden">
+      <body className="relative min-h-screen bg-bg text-text-primary antialiased selection:bg-crimson/35 selection:text-white overflow-x-hidden">
+        <div className="film-grain" aria-hidden="true" />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-surface focus:text-white focus:border focus:border-cyan-holo"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-plum focus:text-white focus:border focus:border-neon-green"
         >
           Pular para o conteúdo principal
         </a>

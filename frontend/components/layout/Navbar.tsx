@@ -12,7 +12,6 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: "Início", id: "hero" },
   { label: "Estúdio", id: "studio" },
-  { label: "RPG 3D", id: "rpg-portal" },
 ];
 
 export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
@@ -44,21 +43,21 @@ export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
     <nav
       id="main-nav"
       aria-label="Navegação principal"
-      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-5 px-4 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 px-4 pointer-events-none"
     >
       <div
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1.5 backdrop-blur-xl transition-[transform,box-shadow,border-color,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] pointer-events-auto ${
+        className={`inline-flex items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-2xl transition-[transform,box-shadow,border-color,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] pointer-events-auto ${
           isScrolled
-            ? "bg-plum/90 border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.7)] scale-[0.98]"
-            : "bg-plum/70 border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+            ? "bg-plum/90 border-white/15 shadow-[0_16px_48px_rgba(0,0,0,0.75)] scale-[0.98]"
+            : "bg-plum/70 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
         }`}
       >
-        {/* Logo */}
+        {/* Official Lumenn Logo */}
         <button
           type="button"
           aria-label="Voltar ao topo — Lumenn Moovies"
           onClick={() => onNavClick("hero")}
-          className="group relative flex items-center justify-center w-9 h-9 rounded-full bg-bg border border-white/15 hover:border-neon-green/60 transition-colors duration-150 active:scale-95 cursor-pointer"
+          className="flex items-center justify-center w-9 h-9 rounded-full bg-bg border border-white/15 hover:border-crimson/60 transition-colors duration-200 active:scale-95 cursor-pointer"
         >
           <svg viewBox="0 0 100 100" aria-hidden="true" className="w-5 h-5">
             <rect
@@ -89,14 +88,14 @@ export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
                 key={id}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => onNavClick(id)}
-                className={`relative text-xs sm:text-sm font-medium rounded-full px-3 sm:px-4 py-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer ${
+                className={`relative text-xs sm:text-sm font-medium rounded-full px-3.5 sm:px-4 py-1.5 transition-colors duration-200 active:scale-[0.97] cursor-pointer ${
                   isActive ? "text-white" : "text-text-secondary hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId={shouldReduceMotion ? undefined : "navPill"}
-                    transition={{ type: "spring", duration: 0.4, bounce: 0.18 }}
+                    transition={{ type: "spring", duration: 0.42, bounce: 0.16 }}
                     className="absolute inset-0 rounded-full bg-plum-elevated border border-neon-green/35 -z-10"
                   />
                 )}
@@ -109,24 +108,23 @@ export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
           })}
         </div>
 
-        <div className="w-px h-4 bg-white/10 mx-1" aria-hidden="true" />
-
-        {/* RPG 3D route */}
         <a
           href="/rpg"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium rounded-full px-3 py-1.5 text-text-secondary hover:text-neon-green hover:bg-neon-green/10 border border-transparent hover:border-neon-green/25 transition-colors duration-150 active:scale-[0.97]"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium rounded-full px-3.5 py-1.5 text-text-secondary hover:text-neon-green hover:bg-neon-green/10 border border-transparent hover:border-neon-green/25 transition-colors duration-200 active:scale-[0.97]"
         >
           <Dices className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Mesa RPG</span>
+          <span>Mesa RPG</span>
         </a>
 
-        {/* Primary CTA */}
+        {/* Button-in-Button CTA */}
         <a
           href="/contato"
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold rounded-full py-1.5 px-3.5 sm:px-4 bg-crimson hover:bg-crimson-hover text-white transition-colors duration-150 active:scale-[0.97] shadow-[0_0_20px_rgba(217,20,72,0.35)]"
+          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold rounded-full py-1 pl-4 pr-1 bg-crimson hover:bg-crimson-hover text-white transition-colors duration-200 active:scale-[0.97] shadow-[0_0_24px_rgba(208,20,82,0.4)]"
         >
           <span>Contato</span>
-          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </span>
         </a>
       </div>
     </nav>

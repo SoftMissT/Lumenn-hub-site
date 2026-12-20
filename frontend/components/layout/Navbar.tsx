@@ -69,12 +69,11 @@ export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
               rx="10"
               transform="rotate(45 50 50)"
               fill="none"
-              stroke="#D91448"
+              stroke="#D01452"
               strokeWidth="7"
-              className="group-hover:stroke-[#39FF14] transition-colors duration-200"
             />
-            <line x1="50" y1="10" x2="50" y2="90" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-            <line x1="30" y1="40" x2="70" y2="25" stroke="#D91448" strokeWidth="7" strokeLinecap="round" />
+            <line x1="50" y1="10" x2="50" y2="90" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
+            <line x1="30" y1="40" x2="70" y2="25" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
           </svg>
         </button>
 
@@ -123,7 +122,7 @@ export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
 
         {/* Primary CTA */}
         <a
-          href="mailto:lumennmoovies@gmail.com"
+          href="/contato"
           className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold rounded-full py-1.5 px-3.5 sm:px-4 bg-crimson hover:bg-crimson-hover text-white transition-colors duration-150 active:scale-[0.97] shadow-[0_0_20px_rgba(217,20,72,0.35)]"
         >
           <span>Contato</span>

@@ -12,9 +12,9 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-plum-elevated border border-white/15 flex items-center justify-center">
                 <svg viewBox="0 0 100 100" aria-hidden="true" className="w-6 h-6">
-                  <rect x="22" y="22" width="56" height="56" rx="10" transform="rotate(45 50 50)" fill="none" stroke="#D91448" strokeWidth="7" />
-                  <line x1="50" y1="10" x2="50" y2="90" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-                  <line x1="30" y1="40" x2="70" y2="25" stroke="#39FF14" strokeWidth="7" strokeLinecap="round" />
+                  <rect x="22" y="22" width="56" height="56" rx="10" transform="rotate(45 50 50)" fill="none" stroke="#D01452" strokeWidth="7" />
+                  <line x1="50" y1="10" x2="50" y2="90" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
+                  <line x1="30" y1="40" x2="70" y2="25" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
                 </svg>
               </div>
               <div>
@@ -35,7 +35,7 @@ export default function Footer() {
                 { label: "Início", href: "#hero" },
                 { label: "Estúdio (Abas)", href: "#studio" },
                 { label: "Mesa RPG 3D", href: "/rpg" },
-                { label: "Contato", href: "mailto:lumennmoovies@gmail.com" },
+                { label: "Contato", href: "/contato" },
               ].map((link) => (
                 <a
                   key={link.label}

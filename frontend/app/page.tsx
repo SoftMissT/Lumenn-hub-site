@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/layout/Navbar";
 import LoadingScreen from "@/components/layout/LoadingScreen";
@@ -20,6 +21,7 @@ const RpgPreview = dynamic(() => import("@/components/sections/RpgPreview"), {
 const Hero = dynamic(() => import("@/components/sections/Hero"));
 
 export default function Home() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -47,8 +49,8 @@ export default function Home() {
   }, []);
 
   const handleReachOutClick = useCallback(() => {
-    window.location.href = "mailto:lumennmoovies@gmail.com";
-  }, []);
+    router.push("/contato");
+  }, [router]);
 
   useEffect(() => {
     if (loading) return;

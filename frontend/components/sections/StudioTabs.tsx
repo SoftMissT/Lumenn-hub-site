@@ -267,7 +267,7 @@ export default function StudioTabs() {
                           />
                         ) : (
                           /* Bespoke architectural cover when no dedicated artwork exists */
-                          <div className="w-full h-full bg-[radial-gradient(ellipse_at_30%_30%,rgba(208,20,82,0.35),rgba(18,9,25,0.98)_70%)] flex flex-col justify-between p-6 relative">
+                          <div className="w-full h-full bg-[radial-gradient(ellipse_at_30%_30%,rgba(208,20,82,0.35),rgba(18,9,25,0.98)_70%)] flex flex-col justify-between p-6 pb-11 relative">
                             <div className="flex items-center justify-between">
                               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-neon-green px-2.5 py-1 rounded-full bg-bg/70 border border-neon-green/30">
                                 FOUNDRY VTT V14+

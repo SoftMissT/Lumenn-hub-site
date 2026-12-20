@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshTransmissionMaterial, Sparkles } from "@react-three/drei";
+import { Edges, Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
 function LumennPrismMesh() {
@@ -35,24 +35,22 @@ function LumennPrismMesh() {
   return (
     <group>
       <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.6}>
-        {/* Outer Obsidian-Plum Glass Octahedron */}
-        <mesh ref={outerRef} scale={1.55}>
+        {/* Outer Machined Obsidian-Plum Faceted Prism */}
+        <mesh ref={outerRef} scale={1.48}>
           <octahedronGeometry args={[1, 0]} />
-          <MeshTransmissionMaterial
-            backside
-            samples={4}
-            thickness={1.4}
-            chromaticAberration={0.18}
-            anisotropy={0.25}
-            distortion={0.15}
-            distortionScale={0.2}
-            temporalDistortion={0.08}
-            iridescence={0.8}
-            iridescenceIOR={1.3}
-            color="#2b0f3f"
-            roughness={0.08}
-            metalness={0.15}
+          <meshPhysicalMaterial
+            color="#2A103D"
+            emissive="#190826"
+            emissiveIntensity={0.55}
+            metalness={0.78}
+            roughness={0.14}
+            clearcoat={1}
+            clearcoatRoughness={0.08}
+            iridescence={1}
+            iridescenceIOR={1.35}
+            flatShading
           />
+          <Edges scale={1.005} threshold={15} color="#D01452" />
         </mesh>
 
         {/* Inner Glowing Crimson Core */}

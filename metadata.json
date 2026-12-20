@@ -1,0 +1,6 @@
+{
+  "name": "Lumenn Moovies",
+  "description": "Portfólio interativo de Efeitos Visuais (VFX) e CGI para a Lumenn Moovies Produtora.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

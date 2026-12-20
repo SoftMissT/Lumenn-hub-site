@@ -1,0 +1,58 @@
+import { GitHubRepo } from "@/lib/types";
+
+export const GITHUB_REPOS: GitHubRepo[] = [
+  {
+    id: "repo-foundry-vtt-connection-guard",
+    name: "Foundry VTT Connection Guard",
+    repoName: "foundry-vtt-connection-guard",
+    owner: "SoftMissT",
+    description:
+      "Modulo inteligente e sentinela de rede para Foundry Virtual Tabletop (VTT). Executa monitoramento ativo de latencia, tolerancia a micro-desconexoes de WebSockets, sincronizacao de heartbeat em tempo real e reconexao resiliente sem perda de estado na sessao.",
+    gitUrl: "https://github.com/SoftMissT/foundry-vtt-connection-guard.git",
+    repoUrl: "https://github.com/SoftMissT/foundry-vtt-connection-guard",
+    tags: ["Foundry VTT", "TypeScript", "WebSocket", "Network Sentinel", "VTT Module"],
+    language: "TypeScript",
+    languageColor: "#3178c6",
+    status: "Active / Open Source",
+    version: "v1.0.0",
+    featured: true,
+    stars: 14,
+    forks: 3,
+  },
+  {
+    id: "repo-foundryvtt-batata-ou-nao-v2",
+    name: "FoundryVTT Batata Ou Nao V2",
+    repoName: "FoundryVTT-BatataOuN-o-V2",
+    owner: "SoftMissT",
+    description:
+      "Modulo e sistema interativo para Foundry Virtual Tabletop (VTT). Implementacao reativa da mecanica 'Batata ou Nao V2' com logica orientada a eventos, automacao de turnos dinamicos e sincronizacao de estado com a mesa de RPG.",
+    gitUrl: "https://github.com/SoftMissT/FoundryVTT-BatataOuN-o-V2.git",
+    repoUrl: "https://github.com/SoftMissT/FoundryVTT-BatataOuN-o-V2",
+    tags: ["Foundry VTT", "JavaScript", "RPG Automation", "VTT System", "Gaming Module"],
+    language: "JavaScript",
+    languageColor: "#f1e05a",
+    status: "Active / V2 Release",
+    version: "v2.0.0",
+    featured: true,
+    stars: 9,
+    forks: 2,
+  },
+  {
+    id: "repo-tudo-sobre-vibe-coding",
+    name: "Tudo sobre Vibe Coding",
+    repoName: "tudo-sobre-vibe-coding",
+    owner: "SoftMissT",
+    description:
+      "O Manifesto e guia de referencia definitivo para a era do Vibe Coding com Inteligencia Artificial. Estrutura metodos de especificacao dirigida por intencao, arquitetura modular sem overengineering e pipelines acelerados com LLMs.",
+    gitUrl: "https://github.com/SoftMissT/tudo-sobre-vibe-coding.git",
+    repoUrl: "https://github.com/SoftMissT/tudo-sobre-vibe-coding",
+    tags: ["Vibe Coding", "AI Architecture", "Manifesto", "Prompt Engineering", "Developer Guide"],
+    language: "Markdown / AI",
+    languageColor: "#00D4F5",
+    status: "Official Release",
+    version: "v2.0",
+    featured: true,
+    stars: 28,
+    forks: 7,
+  },
+];

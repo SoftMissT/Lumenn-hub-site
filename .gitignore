@@ -6,5 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+.playwright-mcp/
 /.playwright-mcp
-/.lgpg
+/.lgpd
+
+/.vscode

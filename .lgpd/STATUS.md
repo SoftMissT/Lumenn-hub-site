@@ -7,7 +7,7 @@
 **Canal do Titular (Art. 11 Res. 2/2022)**: `lumennmoovies@gmail.com`
 
 ## Escopo verificado no código
-- **Sem banco de dados**: backend Rust/PostgreSQL removido; não há persistência de leads em servidor.
+- **Sem banco de dados**: aplicação 100% estática no frontend, sem persistência de leads em servidor.
 - **Sem cookies de rastreamento ou analytics**: nenhum SDK de tracking/ads em `frontend/`.
 - **Formulário `/contato`**: processamento 100% local no navegador (estado React) para composição de `mailto:` ou cópia manual, com aviso de transparência (Art. 9º LGPD) e link para `/privacidade`.
 - **Página `/privacidade`**: publicada com identificação do controlador, base legal (Art. 7º, V) e canal de atendimento ao titular.

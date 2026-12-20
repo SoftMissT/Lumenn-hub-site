@@ -1,132 +1,120 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Dices } from "lucide-react";
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ArrowUpRight, Dices } from 'lucide-react';
 
 interface NavbarProps {
-  onNavClick: (sectionId: string) => void;
-  activeSection: string;
+    onNavClick?: (sectionId: string) => void;
+    activeSection?: string;
 }
 
-const NAV_ITEMS = [
-  { label: "Início", id: "hero" },
-  { label: "Estúdio", id: "studio" },
+const NAV_LINKS = [
+    { href: '/', label: 'Início' },
+    { href: '/catalogo', label: 'Catálogo' },
+    { href: '/rpg', label: 'Mesa RPG', icon: true },
 ];
 
-export default function Navbar({ onNavClick, activeSection }: NavbarProps) {
-  const scrolledRef = useRef(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+export default function Navbar({ onNavClick }: NavbarProps) {
+    const [scrolled, setScrolled] = useState(false);
+    const pathname = usePathname();
 
-  useEffect(() => {
-    let ticking = false;
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 36);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const next = window.scrollY > 80;
-        if (next !== scrolledRef.current) {
-          scrolledRef.current = next;
-          setIsScrolled(next);
-        }
-        ticking = false;
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <nav
-      id="main-nav"
-      aria-label="Navegação principal"
-      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 px-4 pointer-events-none"
-    >
-      <div
-        className={`inline-flex items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-2xl transition-[transform,box-shadow,border-color,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] pointer-events-auto ${
-          isScrolled
-            ? "bg-plum/90 border-white/15 shadow-[0_16px_48px_rgba(0,0,0,0.75)] scale-[0.98]"
-            : "bg-plum/70 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-        }`}
-      >
-        {/* Official Lumenn Logo */}
-        <button
-          type="button"
-          aria-label="Voltar ao topo — Lumenn Moovies"
-          onClick={() => onNavClick("hero")}
-          className="flex items-center justify-center w-9 h-9 rounded-full bg-bg border border-white/15 hover:border-crimson/60 transition-colors duration-200 active:scale-95 cursor-pointer"
+    return (
+        <header
+            className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color] duration-300 ${
+                scrolled
+                    ? 'bg-bg/95 backdrop-blur-md border-b border-stroke shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+                    : 'bg-linear-to-b from-black/80 via-black/40 to-transparent border-b border-transparent'
+            }`}
         >
-          <svg viewBox="0 0 100 100" aria-hidden="true" className="w-5 h-5">
-            <rect
-              x="22"
-              y="22"
-              width="56"
-              height="56"
-              rx="10"
-              transform="rotate(45 50 50)"
-              fill="none"
-              stroke="#D01452"
-              strokeWidth="7"
-            />
-            <line x1="50" y1="10" x2="50" y2="90" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
-            <line x1="30" y1="40" x2="70" y2="25" stroke="#D01452" strokeWidth="7" strokeLinecap="round" />
-          </svg>
-        </button>
+            <nav
+                aria-label="Navegação principal"
+                className="max-w-360 mx-auto px-4 sm:px-8 md:px-10 h-16 md:h-18 flex items-center justify-between gap-4"
+            >
+                <Link
+                    href="/"
+                    onClick={() => {
+                        if (pathname === '/' && onNavClick) {
+                            onNavClick('hero');
+                        }
+                    }}
+                    aria-label="Início: Lumenn Moovies"
+                    className="inline-flex items-center gap-3 cursor-pointer group"
+                >
+                    <span className="w-9 h-9 rounded bg-surface border border-stroke flex items-center justify-center group-hover:border-neon-green/60 transition-colors">
+                        <svg viewBox="0 0 100 100" aria-hidden="true" className="w-5 h-5">
+                            <path
+                                d="M50 8 L83 61 L50 92 L17 61 Z"
+                                fill="none"
+                                stroke="#E50914"
+                                strokeWidth="6"
+                                strokeLinejoin="round"
+                            />
+                            <path
+                                d="M34 34 L42 21 L42 33 L50 25 L58 25 L42 42 L42 50 L64 29 L67 35 L42 60 L42 82 L34 74 Z"
+                                fill="#E50914"
+                            />
+                        </svg>
+                    </span>
+                    <span className="hidden sm:flex flex-col text-left">
+                        <span className="text-sm font-bold tracking-[0.06em] uppercase text-white leading-none">
+                            Lumenn Moovies
+                        </span>
+                        <span className="text-[10px] font-mono tracking-[0.18em] text-neon-green mt-1">
+                            VFX · CGI · STUDIOS
+                        </span>
+                    </span>
+                </Link>
 
-        <div className="w-px h-4 bg-white/10 mx-1 hidden sm:block" aria-hidden="true" />
+                <div className="flex items-center gap-1 sm:gap-2">
+                    {NAV_LINKS.map((link) => {
+                        const isActive = pathname === link.href;
+                        return (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                aria-current={isActive ? 'page' : undefined}
+                                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded text-[14px] font-medium transition-colors duration-150 ${
+                                    isActive
+                                        ? 'text-white font-semibold bg-surface/70 border border-neon-green/35'
+                                        : 'text-text-secondary hover:text-white border border-transparent'
+                                }`}
+                            >
+                                {link.icon && (
+                                    <Dices
+                                        className={`w-3.5 h-3.5 ${
+                                            isActive ? 'text-neon-green' : ''
+                                        }`}
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                <span>{link.label}</span>
+                            </Link>
+                        );
+                    })}
 
-        {/* Section links */}
-        <div className="flex items-center gap-1">
-          {NAV_ITEMS.map(({ label, id }) => {
-            const isActive = activeSection === id;
-            return (
-              <button
-                type="button"
-                key={id}
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => onNavClick(id)}
-                className={`relative text-xs sm:text-sm font-medium rounded-full px-3.5 sm:px-4 py-1.5 transition-colors duration-200 active:scale-[0.97] cursor-pointer ${
-                  isActive ? "text-white" : "text-text-secondary hover:text-white"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId={shouldReduceMotion ? undefined : "navPill"}
-                    transition={{ type: "spring", duration: 0.42, bounce: 0.16 }}
-                    className="absolute inset-0 rounded-full bg-plum-elevated border border-neon-green/35 -z-10"
-                  />
-                )}
-                <span className="flex items-center gap-1.5">
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-neon-green" aria-hidden="true" />}
-                  {label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <a
-          href="/rpg"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium rounded-full px-3.5 py-1.5 text-text-secondary hover:text-neon-green hover:bg-neon-green/10 border border-transparent hover:border-neon-green/25 transition-colors duration-200 active:scale-[0.97]"
-        >
-          <Dices className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Mesa RPG</span>
-        </a>
-
-        {/* Button-in-Button CTA */}
-        <a
-          href="/contato"
-          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold rounded-full py-1 pl-4 pr-1 bg-crimson hover:bg-crimson-hover text-white transition-colors duration-200 active:scale-[0.97] shadow-[0_0_24px_rgba(208,20,82,0.4)]"
-        >
-          <span>Contato</span>
-          <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </span>
-        </a>
-      </div>
-    </nav>
-  );
+                    <Link
+                        href="/contato"
+                        aria-current={pathname === '/contato' ? 'page' : undefined}
+                        className={`ml-1 sm:ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded border text-[13px] font-medium transition-colors duration-150 ${
+                            pathname === '/contato'
+                                ? 'bg-plum-elevated border-neon-green text-white'
+                                : 'bg-surface hover:bg-plum-elevated border-stroke hover:border-neon-green/60 text-white'
+                        }`}
+                    >
+                        <span>Contato</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-neon-green" aria-hidden="true" />
+                    </Link>
+                </div>
+            </nav>
+        </header>
+    );
 }

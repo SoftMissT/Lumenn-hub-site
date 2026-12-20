@@ -1,93 +1,114 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
 interface LoadingScreenProps {
-  onComplete: () => void;
+    onComplete: () => void;
 }
 
-const WORDS = ["CGI & VFX", "POS-PRODUCAO", "ART DIRECTION", "LUMENN"];
+const WORDS = ['VFX & CGI', 'Criar', 'Inspirar'];
 
 export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
-  const countRef = useRef<HTMLParagraphElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [wordIndex, setWordIndex] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+    const [count, setCount] = useState(0);
+    const [wordIndex, setWordIndex] = useState(0);
+    const shouldReduceMotion = useReducedMotion();
+    const completedRef = useRef(false);
 
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      onComplete();
-      return;
-    }
+    useEffect(() => {
+        if (shouldReduceMotion) {
+            onComplete();
+            return;
+        }
 
-    const duration = 900;
-    const startTime = Date.now();
-    let raf: number;
-    let doneTimer: ReturnType<typeof setTimeout>;
+        const duration = 2200;
+        const startTime = performance.now();
+        let raf: number;
+        let doneTimer: ReturnType<typeof setTimeout>;
 
-    const tick = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const value = Math.floor(progress * 100);
+        const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const value = Math.floor(progress * 100);
+            setCount(value);
 
-      if (countRef.current) countRef.current.textContent = String(value);
-      if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
+            if (progress < 1) {
+                raf = requestAnimationFrame(tick);
+            } else if (!completedRef.current) {
+                completedRef.current = true;
+                doneTimer = setTimeout(onComplete, 350);
+            }
+        };
 
-      if (progress < 1) {
         raf = requestAnimationFrame(tick);
-      } else {
-        doneTimer = setTimeout(onComplete, 150);
-      }
-    };
+        return () => {
+            cancelAnimationFrame(raf);
+            if (doneTimer) clearTimeout(doneTimer);
+        };
+    }, [onComplete, shouldReduceMotion]);
 
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      if (doneTimer) clearTimeout(doneTimer);
-    };
-  }, [onComplete, shouldReduceMotion]);
+    useEffect(() => {
+        if (shouldReduceMotion) return;
+        const interval = setInterval(() => {
+            setWordIndex((prev) => (prev + 1) % WORDS.length);
+        }, 750);
+        return () => clearInterval(interval);
+    }, [shouldReduceMotion]);
 
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % WORDS.length);
-    }, 300);
-    return () => clearInterval(interval);
-  }, [shouldReduceMotion]);
+    return (
+        <div
+            role="status"
+            aria-label="Carregando portfólio Lumenn Moovies"
+            className="fixed inset-0 z-9999 bg-bg plum-atmosphere flex flex-col justify-between p-6 md:p-10"
+        >
+            {/* Top-left label */}
+            <motion.div
+                initial={{ y: -16, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+                className="flex items-center justify-between"
+            >
+                <span className="text-xs font-mono text-text-secondary uppercase tracking-[0.3em]">
+                    Lumenn Moovies · Portfolio
+                </span>
+                <span className="text-[11px] font-mono text-neon-green tracking-[0.2em]">
+                    HUD // INIT
+                </span>
+            </motion.div>
 
-  return (
-    <div
-      role="status"
-      aria-label="Carregando portfólio"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-bg"
-    >
-      <div className="text-center space-y-8">
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={wordIndex}
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="text-xs font-mono tracking-[0.3em] text-cyan-holo uppercase"
-          >
-            {WORDS[wordIndex]}
-          </motion.p>
-        </AnimatePresence>
+            {/* Center rotating Instrument Serif italic words */}
+            <div className="flex-1 flex items-center justify-center">
+                <AnimatePresence mode="wait">
+                    <motion.p
+                        key={wordIndex}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -18 }}
+                        transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+                        className="text-5xl md:text-6xl lg:text-7xl font-display italic text-white/90"
+                    >
+                        {WORDS[wordIndex]}
+                    </motion.p>
+                </AnimatePresence>
+            </div>
 
-        <div className="w-64 h-[2px] bg-stroke/30 rounded-full overflow-hidden">
-          <div
-            ref={barRef}
-            className="h-full w-full origin-left accent-gradient rounded-full will-change-transform"
-            style={{ transform: "scaleX(0)" }}
-          />
+            {/* Bottom-right tabular counter + #E50914 progress bar */}
+            <div className="space-y-4">
+                <div className="flex justify-end">
+                    <p className="text-6xl md:text-8xl lg:text-9xl font-display text-white tabular-nums leading-none">
+                        {String(count).padStart(3, '0')}
+                    </p>
+                </div>
+                <div className="w-full h-0.75 bg-stroke overflow-hidden">
+                    <div
+                        className="h-full w-full origin-left bg-[#E50914] will-change-transform"
+                        style={{
+                            transform: `scaleX(${count / 100})`,
+                            boxShadow: '0 0 10px rgba(229, 9, 20, 0.45)',
+                        }}
+                    />
+                </div>
+            </div>
         </div>
-
-        <p ref={countRef} className="text-6xl font-display tracking-[-0.02em] text-white tabular-nums">
-          0
-        </p>
-      </div>
-    </div>
-  );
+    );
 }

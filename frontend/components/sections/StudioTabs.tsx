@@ -103,11 +103,7 @@ export default function StudioTabs() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [selectedProject]);
 
-    // Put VOID PRISM first in the 16:9 catalog grid so all 9 projects form a clean 3x3 grid
-    const orderedProjects = [
-        PROJECTS[PROJECTS.length - 1],
-        ...PROJECTS.slice(0, PROJECTS.length - 1),
-    ];
+    const orderedProjects = PROJECTS;
     const foundryRepos = GITHUB_REPOS.filter((r) => r.id !== 'repo-tudo-sobre-vibe-coding');
 
     return (
@@ -459,6 +455,51 @@ export default function StudioTabs() {
                                 transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
                                 className="space-y-8"
                             >
+                                {/* Real Audiovisual Showcase Videos */}
+                                <div className="space-y-4">
+                                    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-neon-green">
+                                        PEÇAS REAIS · EDIÇÃO, AFTERMOVIE &amp; MOTION
+                                    </p>
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                        {PROJECTS.filter((p) => Boolean(p.videoSrc)).map((vid) => (
+                                            <button
+                                                key={vid.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    setSelectedProject(vid);
+                                                    setActiveTrackIndex(0);
+                                                }}
+                                                className="group relative aspect-video w-full rounded-lg overflow-hidden bg-surface border border-stroke hover:border-neon-green/50 text-left cursor-pointer shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-colors duration-150"
+                                            >
+                                                <Image
+                                                    src={vid.image}
+                                                    alt={vid.title}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
+                                                />
+                                                <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/35 to-black/15" />
+                                                <div className="absolute inset-0 flex items-center justify-center">
+                                                    <span className="w-12 h-12 rounded-full bg-[#E50914] group-hover:bg-crimson-hover text-white flex items-center justify-center shadow-[0_8px_24px_rgba(229,9,20,0.5)] transition-transform duration-200 group-hover:scale-110">
+                                                        <Play
+                                                            className="w-5 h-5 fill-current ml-0.5"
+                                                            aria-hidden="true"
+                                                        />
+                                                    </span>
+                                                </div>
+                                                <div className="absolute bottom-3 left-4 right-4">
+                                                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neon-green truncate">
+                                                        {vid.category}
+                                                    </p>
+                                                    <h3 className="text-base font-bold text-white leading-snug line-clamp-1">
+                                                        {vid.title}
+                                                    </h3>
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {VFX_CAPABILITIES.map((cap) => {
                                         const Icon = cap.icon;
@@ -620,8 +661,21 @@ export default function StudioTabs() {
                                 />
                             </button>
 
-                            {/* Integrated Player or 16:9 Key Art */}
-                            {selectedProject.youtubeId && !selectedProject.tracks ? (
+                            {/* Integrated Player (Local MP4, YouTube) or 16:9 Key Art */}
+                            {selectedProject.videoSrc ? (
+                                <div className="relative aspect-video bg-black">
+                                    <video
+                                        key={selectedProject.videoSrc}
+                                        src={selectedProject.videoSrc}
+                                        poster={selectedProject.image}
+                                        controls
+                                        playsInline
+                                        autoPlay
+                                        preload="metadata"
+                                        className="w-full h-full object-contain bg-black"
+                                    />
+                                </div>
+                            ) : selectedProject.youtubeId && !selectedProject.tracks ? (
                                 <div className="relative aspect-video bg-black">
                                     <iframe
                                         title={selectedProject.title}

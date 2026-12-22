@@ -16,6 +16,7 @@ export interface Project {
     description?: string;
     tech?: string;
     link?: string;
+    videoSrc?: string;
     youtubeId?: string;
     tracks?: Track[];
 }

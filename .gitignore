@@ -11,3 +11,8 @@ coverage/
 /.lgpd
 
 /.vscode
+
+# Raw master videos in repository root (optimized web versions live in frontend/public/videos/)
+/*.mp4
+/.gitnexus
+/.claude

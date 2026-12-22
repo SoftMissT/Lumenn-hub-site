@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
     { href: '/', label: 'Início' },
+    { href: '/#servicos', label: 'Serviços' },
     { href: '/catalogo', label: 'Catálogo' },
     { href: '/rpg', label: 'Mesa RPG', icon: true },
 ];

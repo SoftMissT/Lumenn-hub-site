@@ -8,6 +8,10 @@ import LoadingScreen from '@/components/layout/LoadingScreen';
 
 const Hero = dynamic(() => import('@/components/sections/Hero'));
 
+const Services = dynamic(() => import('@/components/sections/Services'), {
+    loading: () => <div className="h-96" />,
+});
+
 const Explorations = dynamic(() => import('@/components/sections/Explorations'), {
     loading: () => <div className="h-96" />,
 });
@@ -49,9 +53,12 @@ export default function Home() {
         }
     }, []);
 
-    const handleSeeWorkClick = useCallback(() => {
-        router.push('/catalogo');
-    }, [router]);
+    const handleSeeServicesClick = useCallback(() => {
+        const el = document.getElementById('servicos');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }, []);
 
     const handleReachOutClick = useCallback(() => {
         router.push('/contato');
@@ -68,9 +75,10 @@ export default function Home() {
 
                 <main id="main-content">
                     <Hero
-                        onSeeWorkClick={handleSeeWorkClick}
+                        onSeeWorkClick={handleSeeServicesClick}
                         onReachOutClick={handleReachOutClick}
                     />
+                    <Services />
                     <Explorations />
                     <Stats />
                     <RpgPreview />

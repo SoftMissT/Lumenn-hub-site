@@ -79,6 +79,14 @@ export default function ContatoPage() {
     const [submitted, setSubmitted] = useState(false);
     const [copied, setCopied] = useState(false);
 
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('categoria');
+        if (cat && CATEGORIES.includes(cat as ProjectCategory)) {
+            setValues((prev) => ({ ...prev, category: cat as ProjectCategory }));
+        }
+    }, []);
+
     const isDirty = Boolean(
         !submitted &&
         (values.name.trim() ||

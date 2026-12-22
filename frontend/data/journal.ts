@@ -11,13 +11,13 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
         link: 'https://softmisst.github.io/tudo-sobre-vibe-coding/',
     },
     {
-        id: 'marvel-multiverso-ptbr',
-        title: 'Marvel Multiverso RPG (PT-BR) para Foundry VTT v14+',
-        image: 'https://raw.githubusercontent.com/SoftMissT/SoftMissT/main/assets/lumenn_frame.webp',
-        readTime: 'Foundry v14+',
+        id: 'brumas-rpg-fvtt',
+        title: 'Brumas RPG: Sistema D12 e Cartas 3D para Foundry VTT',
+        image: '/images/brumas-rpg.jpg',
+        readTime: '126 Testes · v0.0.2',
         date: 'Dez 2026',
         tag: 'RPG System',
-        link: 'https://github.com/SoftMissT/marvel-multiverso-rpg',
+        link: 'https://github.com/SoftMissT/brumas-rpg-fvtt-test',
     },
     {
         id: 'retorno-sombrio-hub',
